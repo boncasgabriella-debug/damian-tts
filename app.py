@@ -40,11 +40,12 @@ async def generate_gemini_audio(text: str, voice: str) -> bytes:
         raise HTTPException(status_code=500, detail="Hianyzik a GEMINI_API_KEY a Vercel beallitasokbol.")
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={api_key}"
+    prompt = f"Read aloud the following Hungarian transcript in a calm, natural, confident tone:\n{text}"
     payload = {
         "contents": [
             {
                 "parts": [
-                    {"text": text}
+                    {"text": prompt}
                 ]
             }
         ],
@@ -96,4 +97,3 @@ async def speak_get(
 async def speak_post(req: SpeakRequest):
     audio = await generate_gemini_audio(req.text, req.voice)
     return Response(content=audio, media_type="audio/wav")
-    
