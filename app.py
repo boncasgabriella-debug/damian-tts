@@ -96,3 +96,4 @@ async def speak_get(
 async def speak_post(req: SpeakRequest):
     audio = await generate_gemini_audio(req.text, req.voice)
     return Response(content=audio, media_type="audio/wav")
+    
